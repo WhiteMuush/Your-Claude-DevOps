@@ -72,7 +72,8 @@ Open Claude Code in the cloned folder and paste the prompt from [`INSTALL.md`](I
 
 ## The herdr workspace
 
-[herdr](https://herdr.dev) splits your terminal: **Claude on the left, a shell on the right**, every time you type `claude`.
+[herdr](https://herdr.dev) splits your terminal: **Claude on the left, a shell on the right**, every time you type `claude`. 
+Or use my personal build, [hr2d2](https://github.com/WhiteMuush/hr2d2), which adds collapsible space groups to the sidebar.
 
 The installer asks about it at its last step. If you say yes, it:
 
