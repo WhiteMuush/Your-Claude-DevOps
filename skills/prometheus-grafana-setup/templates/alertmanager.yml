@@ -1,0 +1,22 @@
+route:
+  receiver: team-slack
+  group_by: [alertname, job]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: on-call
+receivers:
+  - name: team-slack
+    slack_configs:
+      - api_url_file: /etc/alertmanager/secrets/slack-url
+        channel: "#alerts"
+        send_resolved: true
+  - name: on-call
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/secrets/pagerduty-key
+inhibit_rules:
+  - source_matchers: ['severity="critical"']
+    target_matchers: ['severity="warning"']
+    equal: [job]

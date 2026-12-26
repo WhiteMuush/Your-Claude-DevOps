@@ -1,0 +1,22 @@
+groups:
+  - name: payment-api
+    rules:
+      - record: job:http_errors:ratio_rate5m
+        expr: |
+          sum by (job) (rate(http_requests_total{status=~"5.."}[5m]))
+            / sum by (job) (rate(http_requests_total[5m]))
+      - record: job:http_errors:ratio_rate1h
+        expr: |
+          sum by (job) (rate(http_requests_total{status=~"5.."}[1h]))
+            / sum by (job) (rate(http_requests_total[1h]))
+      - alert: ErrorBudgetBurnFast
+        expr: job:http_errors:ratio_rate5m > (14.4 * 0.001) and job:http_errors:ratio_rate1h > (14.4 * 0.001)
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.job }}: {{ $value | humanizePercentage }} of requests fail"
+          runbook_url: https://wiki.example.com/runbooks/error-budget
+      - alert: TargetDown
+        expr: up == 0
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.job }} on {{ $labels.instance }} does not answer" }

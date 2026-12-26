@@ -6,7 +6,7 @@
 
 <br clear="all" />
 
-Global rules, 33 skills, hooks and a memory scaffold, all generic: no personal data, no secrets, no machine-specific paths. Install it on any machine, then make it your own.
+Global rules, 38 skills, hooks and a memory scaffold, all generic: no personal data, no secrets, no machine-specific paths. Install it on any machine, then make it your own.
 
 > The **[wiki](https://github.com/WhiteMuush/Your-Claude-DevOps/wiki)** explains how it is built and why.
 
@@ -58,7 +58,7 @@ Open Claude Code in the cloned folder and paste the prompt from [`INSTALL.md`](I
 | Path | Content |
 |---|---|
 | `CLAUDE.md` | Global rules: adaptive teaching mode, visual clarity, response format, git conventions, token economy |
-| `skills/` | 33 skills: 17 for DevOps, 15 for development methodology, 1 output style (`i-have-adhd`) |
+| `skills/` | 38 skills: 22 for DevOps, 15 for development methodology, 1 output style (`i-have-adhd`) |
 | `settings.json` | Model, effort level, permissions with explicit `deny` rules, theme, `i-have-adhd` always-on hook |
 | `hooks/` | Hook directory, with its CommonJS manifest and the `i-have-adhd` always-on hook |
 | `memory/` | Memory scaffold: an index and one example file |
@@ -66,7 +66,9 @@ Open Claude Code in the cloned folder and paste the prompt from [`INSTALL.md`](I
 | `install.sh`, `restore.sh`, `install/` | The installer, its undo, and their modules |
 | `tests/` | Plain Bash tests for both scripts |
 
-**The 17 DevOps skills** cover Ansible, ArgoCD, Azure, Docker, Docker Swarm, GitHub Actions, GitLab CI, Helm, Prometheus and Grafana, Terraform, shell scripts, Makefiles, architecture diagrams, an Obsidian documentation vault, and the design of logs, metrics and traces.
+**The 22 DevOps skills** cover Ansible, ArgoCD, Azure, Docker, Docker Swarm, GitHub Actions, GitLab CI, Helm, Kubernetes and its hardening, Prometheus and Grafana, Terraform, DevSecOps pipelines, secrets, the software supply chain, shell scripts, Makefiles, architecture diagrams, an Obsidian documentation vault, and the design of logs, metrics and traces.
+
+They are built to **cost few tokens**: a short `SKILL.md` holds the rules and says which file to read for which task, and `templates/` holds examples to copy.
 
 **The 15 methodology skills** cover brainstorming, planning, TDD, debugging, code review, git worktrees and cleaning user-facing text.
 
@@ -127,8 +129,8 @@ The memory key comes from your home folder: `/home/alice` becomes `-home-alice`.
 
 This configuration assembles other people's work. None of it is sold or claimed as original, and all of it is worth visiting at the source.
 
-- **DevOps skills**, adapted from [khalilbenaz/claude-skills-collection](https://github.com/khalilbenaz/claude-skills-collection), folder `devops-skills`.
+- **DevOps skills**, first adapted from [khalilbenaz/claude-skills-collection](https://github.com/khalilbenaz/claude-skills-collection), folder `devops-skills`, then corrected, restructured and extended. [`SOURCES.md`](SOURCES.md) lists the official documentation behind them.
 - **Methodology skills**, adapted from [obra/superpowers](https://github.com/obra/superpowers), folder `skills`. The upstream hooks are not included.
 - **Output shaping plugin**, from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), bundled locally as a skill and a hook.
 
-Adaptations are limited to formatting and language conventions. If you are one of the authors and want a credit changed or the content removed, open an issue.
+Adaptations of the other skills are limited to formatting and language conventions. If you are one of the authors and want a credit changed or the content removed, open an issue.

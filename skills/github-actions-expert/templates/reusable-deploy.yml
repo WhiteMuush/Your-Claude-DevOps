@@ -1,0 +1,17 @@
+name: Reusable deploy
+on:
+  workflow_call:
+    inputs:
+      environment: { type: string, required: true }
+    secrets:
+      deploy_token: { required: true }
+permissions: {}
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: ${{ inputs.environment }}
+    steps:
+      - run: ./deploy.sh
+        env:
+          TOKEN: ${{ secrets.deploy_token }}

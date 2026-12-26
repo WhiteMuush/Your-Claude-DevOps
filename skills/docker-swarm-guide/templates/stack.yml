@@ -1,0 +1,36 @@
+services:
+  api:
+    image: registry.example.com/api:${API_VERSION:?set API_VERSION}
+    networks: [front, back]
+    ports:
+      - { target: 3000, published: 8080, protocol: tcp }
+    secrets:
+      - { source: db_password_v1, target: db_password }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        order: start-first
+        failure_action: rollback
+        monitor: 30s
+      restart_policy: { condition: on-failure, delay: 5s }
+      resources:
+        limits: { cpus: "0.50", memory: 256M }
+        reservations: { memory: 128M }
+      placement:
+        constraints: ["node.role == worker"]
+networks:
+  front:
+    driver: overlay
+  back:
+    driver: overlay
+    driver_opts: { encrypted: "true" }
+secrets:
+  db_password_v1:
+    external: true

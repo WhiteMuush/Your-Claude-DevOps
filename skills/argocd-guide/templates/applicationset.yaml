@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - clusters:
+        selector:
+          matchLabels: { env: production }
+  template:
+    metadata:
+      name: "shop-{{ .name }}"
+    spec:
+      project: shop
+      source:
+        repoURL: https://git.example.com/platform/gitops.git
+        targetRevision: main
+        path: "apps/shop/overlays/{{ .metadata.labels.env }}"
+      destination: { server: "{{ .server }}", namespace: shop }

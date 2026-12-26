@@ -1,8 +1,7 @@
 """Draws a draw.io style architecture diagram as one self-contained SVG.
 
-Usage from a spec file:
+Usage from a spec file, run with PYTHONPATH set to this folder:
 
-    import os, sys; sys.path.insert(0, os.path.expanduser("~/.claude/skills/drawing-architecture-diagrams"))
     from diagram import Diagram
     d = Diagram(1280, 720)
     d.frame(190, 20, 935, 685, "Microsoft Azure", style="cloud")
