@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  sourceRepos: ["https://git.example.com/platform/gitops.git"]
+  destinations:
+    - { server: "https://kubernetes.default.svc", namespace: "shop" }
+  clusterResourceWhitelist: []
+  roles:
+    - name: deployer
+      policies:
+        - p, proj:shop:deployer, applications, sync, shop/*, allow
+      groups: [shop-team]

@@ -1,0 +1,12 @@
+grafana:
+  admin: { existingSecret: grafana-admin }
+prometheus:
+  prometheusSpec:
+    retention: 15d
+    retentionSize: 45GB
+    serviceMonitorSelectorNilUsesHelmValues: false   # otherwise it ignores your ServiceMonitors
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          resources: { requests: { storage: 50Gi } }
